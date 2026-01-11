@@ -1,0 +1,86 @@
+/* ===== Container ===== */
+.post-list {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: 'Poppins', sans-serif;
+    color: #111;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ===== Page Title ===== */
+.post-list h1 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #4B5563;
+    font-weight: 700;
+}
+
+/* ===== Card Styling ===== */
+.post-card {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 1.8rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    background: linear-gradient(145deg, #F3F4F6, #E0E7FF);
+}
+
+/* ===== Post Title ===== */
+.post-card h2 {
+    font-size: 1.5rem;
+    color: #1F2937;
+    margin-bottom: 0.8rem;
+}
+
+/* ===== Post Body ===== */
+.post-card p {
+    font-size: 1rem;
+    color: #4B5563;
+    line-height: 1.6;
+}
+
+/* ===== Loading ===== */
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    font-family: 'Poppins', sans-serif;
+    color: #4B5563;
+    gap: 1rem;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 6px solid #E5E7EB;
+    border-top: 6px solid #6366F1; /* couleur harmonieuse */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Error Message ===== */
+.error-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #EF4444;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+}

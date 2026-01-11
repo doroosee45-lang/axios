@@ -1,0 +1,126 @@
+/* ================================
+   GRILLE DES CARTES
+================================ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* ================================
+   ANIMATION D’APPARITION
+================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================================
+   CARTE UTILISATEUR (PREMIUM)
+================================ */
+.user-card {
+  position: relative;
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #f2f4f8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+  overflow: hidden;
+  transition: 
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+/* 🌈 COULEUR AU SURVOL (PRO) */
+.user-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(79, 70, 229, 0.08),
+    rgba(14, 165, 233, 0.08)
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.user-card:hover::before {
+  opacity: 1;
+}
+
+/* Hover effet */
+.user-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+}
+
+/* ================================
+   CONTENU DE LA CARTE
+================================ */
+.user-card .card-body {
+  position: relative;
+  z-index: 1;
+  padding: 22px;
+}
+
+/* ================================
+   TEXTE & TYPOGRAPHIE
+================================ */
+.user-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.user-card .card-text {
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+/* ================================
+   BOUTON (ÉLÉGANT)
+================================ */
+.user-card button {
+  margin-top: 18px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.user-card button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(133, 93, 213, 0.35);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 992px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
